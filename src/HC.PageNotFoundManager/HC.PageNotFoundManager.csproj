@@ -2,10 +2,10 @@
 
     <PropertyGroup>
         <Nullable>enable</Nullable>        
-        <AssemblyVersion>18.0.0</AssemblyVersion>
-        <Version>18.0.0</Version>
-        <InformationalVersion>18.0.0</InformationalVersion>
-        <TargetFrameworks>net10.0</TargetFrameworks>
+        <AssemblyVersion>19.0.0</AssemblyVersion>
+        <Version>19.0.0</Version>
+        <InformationalVersion>19.0.0</InformationalVersion>
+        <TargetFrameworks>net11.0</TargetFrameworks>
 		<Copyright>(c) $([System.DateTime]::Now.ToString(`yyyy`)) Nik Rimington</Copyright>
         <Authors>Nik Rimington</Authors>
         <ContentTargetFolders>.</ContentTargetFolders>
@@ -30,9 +30,9 @@
         <None Include="../../ReadMe.md" Pack="true" PackPath="\" />
     </ItemGroup>
 
-	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
-		<PackageReference Include="Umbraco.Cms.Api.Common" Version="[18.0.0, 18.99999.9999)" />
-		<PackageReference Include="Umbraco.Cms.Api.Management" Version="[18.0.0, 18.99999.9999)" />
-		<PackageReference Include="Umbraco.Cms.Web.Website" Version="[18.0.0, 18.99999.9999)" />
+	<ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+		<PackageReference Include="Umbraco.Cms.Api.Common" Version="[19.0.0, 19.99999.9999)" />
+		<PackageReference Include="Umbraco.Cms.Api.Management" Version="[19.0.0, 19.99999.9999)" />
+		<PackageReference Include="Umbraco.Cms.Web.Website" Version="[19.0.0, 19.99999.9999)" />
 	</ItemGroup>
 </Project>
