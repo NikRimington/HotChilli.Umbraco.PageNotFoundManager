@@ -10,7 +10,8 @@
 - **Version 2.x**: Supports Umbraco 9–13
 - **Version 3.x (beta)**: Supports Umbraco 14 *(see note below)*
 - **Version 17.x**: Supports Umbraco 17 (see `dev/umbv17`)
-- **Version 18.x**: Supports Umbraco 18
+- **Version 18.x**: Supports Umbraco 18 (see `dev/umbv18`)
+- **Version 19.x**: Supports Umbraco 19
 
 > **Note:** There is also a `dev/umbv15` branch that targets Umbraco 15. This version was never officially released but should work if needed.
 
@@ -30,6 +31,9 @@ PM> Install-Package HotChilli.Umbraco.PageNotFound -Version 17.*
 
 # For Umbraco 18
 PM> Install-Package HotChilli.Umbraco.PageNotFound -Version 18.*
+
+# For Umbraco 19
+PM> Install-Package HotChilli.Umbraco.PageNotFound -Version 19.*
 ```
 
 ## Usage
@@ -52,7 +56,8 @@ A health check is included under the "Page Not Found Manager" group in the Umbra
 - `dev/v3`: Umbraco 14 (beta)
 - `dev/umbv15`: Umbraco 15 (unreleased, but should work)
 - `dev/umbv17`: Umbraco 17
-- `dev/umbv18`: Umbraco 18 (active development)
+- `dev/umbv18`: Umbraco 18
+- `dev/umbv19`: Umbraco 19 (active development)
 
 ## Special Thanks
 
