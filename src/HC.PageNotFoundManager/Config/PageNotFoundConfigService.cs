@@ -51,7 +51,6 @@ public partial class PageNotFoundConfigService : IPageNotFoundService
 
     public PageNotFoundDetails? GetNotFoundPage(int nodeId)
     {
-        using var scope = scopeProvider.CreateScope(autoComplete: true);
         using var umbracoContext = umbracoContextFactory.EnsureUmbracoContext();
         var node = umbracoContext.UmbracoContext.Content?.GetById(nodeId);
 
@@ -67,7 +66,6 @@ public partial class PageNotFoundConfigService : IPageNotFoundService
 
     public PageNotFoundDetails? GetNotFoundPage(Guid nodeKey)
     {
-        using var scope = scopeProvider.CreateScope(autoComplete: true);
         using var umbracoContext = umbracoContextFactory.EnsureUmbracoContext();
         var node = umbracoContext.UmbracoContext.Content?.GetById(nodeKey);
 
@@ -83,24 +81,29 @@ public partial class PageNotFoundConfigService : IPageNotFoundService
 
     private PageNotFoundDetails? GetNotFoundPage(IPublishedContent node, bool fetchInherited, IPublishedContentCache content)
     {
-        var x = ConfiguredPages.FirstOrDefault(p => p.PageId == node.Key);
+        var configured = ConfiguredPages.FirstOrDefault(p => p.PageId == node.Key);
 
-        if (x != null)
+        if (configured != null)
         {
-            LogConfigFound(node.Key, node.Name, x.Explicit404);
+            LogConfigFound(node.Key, node.Name, configured.Explicit404);
         }
         else
         {
             LogNoConfigForNode(node.Key, node.Name);
         }
 
-        x ??= new PageNotFoundDetails
-            {
-                PageId = node.Key,
-            };
-        if(fetchInherited)
-            x.Inherited404 = GetAncestor404(node.TryGetParent(documentNavigationQueryService, content, out var parent) ? parent : null, content);
-        return x;
+        // Always return a new instance: the configured entries live in the shared cache and are
+        // read by concurrent requests, so they must never be mutated.
+        var result = new PageNotFoundDetails
+        {
+            PageId = node.Key,
+            Explicit404 = configured?.Explicit404,
+        };
+
+        if (fetchInherited)
+            result.Inherited404 = GetAncestor404(node.TryGetParent(documentNavigationQueryService, content, out var parent) ? parent : null, content);
+
+        return result;
     }
 
     public bool IsUsedAsNotFoundPage(Guid pageKey) =>

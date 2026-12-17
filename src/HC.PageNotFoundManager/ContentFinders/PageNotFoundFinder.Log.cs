@@ -3,8 +3,13 @@ using Microsoft.Extensions.Logging;
 
 namespace HC.PageNotFoundManager.ContentFinders;
 
+// Everything logged per request is Debug: unmatched URLs are routine (bots, scanners, old links)
+// and logging them at Information or above floods the log on public sites.
 public partial class PageNotFoundFinder
 {
+    [LoggerMessage(Level = LogLevel.Warning, Message = "PageNotFoundManager: Ignored {Count} empty value(s) in ExcludePaths; an empty value would exclude every path")]
+    private partial void LogEmptyExcludePathsIgnored(int count);
+
     [LoggerMessage(Level = LogLevel.Debug, Message = "PageNotFoundManager: Processing request for {Uri} (culture: {Culture})")]
     private partial void LogRequestReceived(string uri, string? culture);
 
@@ -26,25 +31,22 @@ public partial class PageNotFoundFinder
     [LoggerMessage(Level = LogLevel.Debug, Message = "PageNotFoundManager: No domains configured in Umbraco")]
     private partial void LogNoDomainsConfigured();
 
-    [LoggerMessage(Level = LogLevel.Debug, Message = "PageNotFoundManager: Route resolution for \"{OriginalUri}\": stripped to \"{StrippedUri}\" → {DocumentKey}")]
-    private partial void LogRouteResolution(string originalUri, string strippedUri, Guid? documentKey);
+    [LoggerMessage(Level = LogLevel.Debug, Message = "PageNotFoundManager: Route resolution for \"{OriginalUri}\": closest route \"{MatchedRoute}\" → {DocumentKey}")]
+    private partial void LogRouteResolution(string originalUri, string matchedRoute, Guid? documentKey);
 
-    [LoggerMessage(Level = LogLevel.Warning, Message = "PageNotFoundManager: No content node found after stripping URI \"{Uri}\". Check that content is published and routes are up to date.")]
+    [LoggerMessage(Level = LogLevel.Debug, Message = "PageNotFoundManager: No content node found for any parent route of \"{Uri}\". Check that content is published and routes are up to date.")]
     private partial void LogNoContentNodeFound(string uri);
 
-    [LoggerMessage(Level = LogLevel.Debug, Message = "PageNotFoundManager: Closest content node: \"{Name}\" ({Key})")]
-    private partial void LogContentNodeFound(string name, Guid key);
+    [LoggerMessage(Level = LogLevel.Debug, Message = "PageNotFoundManager: 404 page {NotFoundPageKey} configured on {NodeKey}")]
+    private partial void LogNotFoundConfig(Guid nodeKey, Guid notFoundPageKey);
 
-    [LoggerMessage(Level = LogLevel.Debug, Message = "PageNotFoundManager: Config for {NodeKey}: Explicit404={Explicit404}, Inherited404={Inherited404}, resolved key={ResolvedKey}")]
-    private partial void LogNotFoundConfig(Guid nodeKey, Guid? explicit404, Guid? inherited404, Guid resolvedKey);
+    [LoggerMessage(Level = LogLevel.Debug, Message = "PageNotFoundManager: 404 page {NotFoundPageKey} configured on {NodeKey} is not published, checking further up")]
+    private partial void LogNotFoundPageUnavailable(Guid notFoundPageKey, Guid nodeKey);
 
-    [LoggerMessage(Level = LogLevel.Debug, Message = "PageNotFoundManager: Walking to parent: \"{Name}\" ({Key})")]
-    private partial void LogWalkingToParent(string name, Guid key);
-
-    [LoggerMessage(Level = LogLevel.Warning, Message = "PageNotFoundManager: No 404 page configured for any ancestor of \"{Uri}\"")]
+    [LoggerMessage(Level = LogLevel.Debug, Message = "PageNotFoundManager: No 404 page configured for any ancestor of \"{Uri}\"")]
     private partial void LogNo404PageConfigured(string uri);
 
-    [LoggerMessage(Level = LogLevel.Information, Message = "PageNotFoundManager: Serving 404 page \"{Name}\" ({Key}) for \"{Uri}\"")]
+    [LoggerMessage(Level = LogLevel.Debug, Message = "PageNotFoundManager: Serving 404 page \"{Name}\" ({Key}) for \"{Uri}\"")]
     private partial void LogServing404Page(string name, Guid key, string uri);
 
     [LoggerMessage(Level = LogLevel.Error, Message = "PageNotFoundManager: Error finding content for {RequestUri}")]
